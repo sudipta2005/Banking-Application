@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Withdraw Money - MyBank{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <div class="text-center">
+                    <i class="fas fa-arrow-up fa-2x mb-2" style="color: var(--warning-color);"></i>
+                    <h4 class="mb-0">Withdraw Money</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="text-center text-muted mb-4">Enter the amount you want to withdraw</p>
+                
+                {% if error %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>{{ error }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endif %}
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="amount" class="form-label fw-600">Amount (₹)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-indian-rupee-sign"></i>
+                            </span>
+                            <input type="number" id="amount" step="0.01" name="amount" class="form-control border-start-0" placeholder="0.00" min="0" required>
+                        </div>
+                        <small class="text-muted">You can withdraw based on your available balance</small>
+                    </div>
+                    
+                    <div class="alert alert-warning" role="alert">
+                        <i class="fas fa-exclamation-triangle"></i> <small>Ensure sufficient balance before withdrawing</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning w-100 btn-lg">
+                        <i class="fas fa-minus"></i> Withdraw Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

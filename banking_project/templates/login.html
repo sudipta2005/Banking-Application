@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Login - MyBank{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <div class="text-center">
+                    <i class="fas fa-lock fa-2x mb-2" style="color: #10b981;"></i>
+                    <h4 class="mb-0">Secure Login</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="text-center text-muted mb-4">Welcome back! Please login to your account</p>
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="username" class="form-label fw-600">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" id="username" name="username" class="form-control border-start-0" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-600">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" id="password" name="password" class="form-control border-start-0" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer">
+                <p class="text-center mb-0">Don't have an account? 
+                    <a href="/register/" class="fw-bold text-primary">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+

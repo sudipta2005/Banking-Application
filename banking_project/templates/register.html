@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Register - MyBank{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <div class="text-center">
+                    <i class="fas fa-user-plus fa-2x mb-2" style="color: #10b981;"></i>
+                    <h4 class="mb-0">Create Account</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="text-center text-muted mb-4">Join MyBank and manage your finances securely</p>
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="username" class="form-label fw-600">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" id="username" name="username" class="form-control border-start-0" placeholder="Choose a unique username" required>
+                        </div>
+                        <small class="text-muted">Username should be 3-20 characters</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-600">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" id="password" name="password" class="form-control border-start-0" placeholder="Create a strong password" required>
+                        </div>
+                        <small class="text-muted">Use at least 8 characters with letters and numbers</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 btn-lg">
+                        <i class="fas fa-user-check"></i> Create Account
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer">
+                <p class="text-center mb-0">Already have an account? 
+                    <a href="/login/" class="fw-bold text-primary">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
